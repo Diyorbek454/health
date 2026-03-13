@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YurakNazorат Pro — Tibbiy Monitoring Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0b1120;
+  --ink2: #1a2540;
+  --ink3: #243050;
+  --surface: #ffffff;
+  --surface2: #f4f6fb;
+  --surface3: #eaeef7;
+  --border: #e2e8f5;
+  --border2: #c8d4ec;
+  --accent: #1e5ff8;
+  --accent2: #0e4ae0;
+  --accent-glow: rgba(30,95,248,0.18);
+  --red: #e81940;
+  --red2: #c0102e;
+  --red-bg: #fff0f3;
+  --red-border: rgba(232,25,64,0.2);
+  --amber: #e07800;
+  --amber-bg: #fff8ec;
+  --green: #0a9e6e;
+  --green-bg: #f0fdf8;
+  --green2: #07845c;
+  --purple: #7c3aed;
+  --text: #0b1120;
+  --text2: #3d4f72;
+  --text3: #6b7fa8;
+  --text4: #9aaac8;
+  --radius: 16px;
+  --radius2: 10px;
+  --shadow: 0 1px 3px rgba(11,17,32,0.06), 0 4px 16px rgba(11,17,32,0.06);
+  --shadow2: 0 4px 24px rgba(11,17,32,0.1), 0 1px 4px rgba(11,17,32,0.06);
+  --shadow3: 0 12px 48px rgba(11,17,32,0.14);
+  --sw: 240px;
+  --hh: 64px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 14px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════
+   LOGIN SCREEN
+═══════════════════════════ */
+#loginScreen {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; overflow: hidden;
+}
+
+.login-left {
+  width: 52%;
+  background: linear-gradient(160deg, #0b1120 0%, #0e1e3f 40%, #1a0a2e 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(30,95,248,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(232,25,64,0.1) 0%, transparent 60%);
+}
+
+.login-left::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+  top: -100px; right: -150px;
+}
+
+.ll-content { position: relative; z-index: 1; }
+
+.brand-mark {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 56px;
+}
+
+.brand-icon {
+  width: 52px; height: 52px;
+  background: var(--red);
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(232,25,64,0.45);
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,100%{transform:scale(1);box-shadow:0 8px 32px rgba(232,25,64,0.45)}
+  30%{transform:scale(1.08);box-shadow:0 12px 40px rgba(232,25,64,0.6)}
+  60%{transform:scale(1.04);box-shadow:0 10px 36px rgba(232,25,64,0.5)}
+}
+
+.brand-icon svg { width: 28px; height: 28px; fill: white; }
+.brand-name { font-size: 24px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.brand-name em { color: var(--red); font-style: normal; }
+
+.login-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 700;
+  color: white; line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.login-headline span { color: rgba(255,255,255,0.5); }
+
+.login-desc {
+  font-size: 15px; color: rgba(255,255,255,0.45);
+  line-height: 1.7; max-width: 380px; margin-bottom: 48px;
+}
+
+.feature-pills { display: flex; flex-direction: column; gap: 10px; }
+.feature-pill {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px; color: rgba(255,255,255,0.7);
+  max-width: 380px;
+}
+.fp-icon { font-size: 18px; flex-shrink: 0; }
+.fp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-left: auto; animation: blink 1.5s step-start infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.login-right {
+  flex: 1;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-form-wrap {
+  width: 100%; max-width: 420px;
+}
+
+.lf-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+.lf-sub { font-size: 13px; color: var(--text3); margin-bottom: 32px; font-family: 'JetBrains Mono', monospace; }
+
+.role-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 24px;
+}
+
+.role-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.role-card:hover { border-color: var(--accent); background: var(--surface2); }
+.role-card.active { border-color: var(--accent); background: rgba(30,95,248,0.06); }
+.role-card .rc-icon { font-size: 22px; }
+.rc-name { font-size: 13px; font-weight: 700; }
+.rc-desc { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+.field-group { margin-bottom: 16px; }
+.field-label { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 7px; font-family: 'JetBrains Mono', monospace; }
+.field-input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; color: var(--text);
+  outline: none; transition: border-color 0.2s;
+  background: var(--surface2);
+}
+.field-input:focus { border-color: var(--accent); background: var(--surface); }
+.field-input::placeholder { color: var(--text4); }
+
+.otp-row { display: flex; gap: 8px; }
+.otp-cell {
+  flex: 1; height: 56px; text-align: center;
+  border: 1.5px solid var(--border);
+  border-radius: 12px; font-size: 24px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent); outline: none;
+  transition: all 0.2s; background: var(--surface2);
+}
+.otp-cell:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+.submit-btn {
+  width: 100%; padding: 15px;
+  background: var(--accent); border: none;
+  border-radius: 12px; color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; margin-top: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(30,95,248,0.3);
+  letter-spacing: 0.2px;
+}
+.submit-btn:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 10px 28px rgba(30,95,248,0.4); }
+
+.otp-note { text-align: center; font-size: 12px; color: var(--text3); margin-top: 14px; font-family: 'JetBrains Mono', monospace; }
+.otp-note strong { color: var(--accent); }
+
+.lstep { display: none; }
+.lstep.active { display: block; }
+
+/* ═══════════════════════════
+   APP SHELL
+═══════════════════════════ */
+#app { display: none; flex-direction: column; height: 100vh; }
+#app.show { display: flex; }
+
+/* HEADER */
+.hdr {
+  height: var(--hh); background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px 0 0;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(11,17,32,0.04);
+  z-index: 100; position: relative;
+}
+
+.hdr-brand {
+  width: var(--sw); display: flex; align-items: center;
+  gap: 10px; padding: 0 20px; flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  height: 100%;
+}
+
+.hdr-brand-icon {
+  width: 32px; height: 32px; background: var(--red);
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(232,25,64,0.3);
+  animation: heartbeat 2s ease-in-out infinite;
+}
+.hdr-brand-icon svg { width: 16px; height: 16px; fill: white; }
+.hdr-brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+.hdr-brand-name em { color: var(--red); font-style: normal; }
+
+.hdr-search {
+  flex: 1; max-width: 380px; margin: 0 20px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 14px;
+  color: var(--text3); font-size: 13px; font-family: 'JetBrains Mono', monospace;
+  cursor: text;
+}
+.hdr-search svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.hdr-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+.live-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--green-bg); border: 1px solid rgba(10,158,110,0.2);
+  border-radius: 100px; padding: 5px 12px;
+  font-size: 11px; font-weight: 700; color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+}
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 1.4s ease-in-out infinite; }
+
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--surface3); }
+.icon-btn svg { width: 16px; height: 16px; stroke: var(--text2); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.notif-badge {
+  position: absolute; top: 5px; right: 5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--surface);
+  animation: blink 1s step-start infinite;
+}
+
+.usr-avatar {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--ink2), #2d1545);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: white; cursor: pointer;
+}
+
+/* BODY */
+.app-body { display: flex; flex: 1; overflow: hidden; }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sw); background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow-y: auto; flex-shrink: 0;
+}
+
+.sb-section { padding: 16px 12px 4px; }
+.sb-label {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.3px; color: var(--text4);
+  padding: 0 8px; margin-bottom: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  cursor: pointer; color: var(--text2);
+  font-size: 13px; font-weight: 500;
+  transition: all 0.15s; margin-bottom: 2px;
+}
+.nav-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.nav-link:hover { background: var(--surface2); color: var(--text); }
+.nav-link.on { background: rgba(30,95,248,0.08); color: var(--accent); font-weight: 700; }
+.nav-link .nb { margin-left: auto; background: var(--red); color: white; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; }
+
+.sb-divider { height: 1px; background: var(--border); margin: 8px 12px; }
+
+/* PATIENT WIDGET */
+.pt-widget {
+  margin: 12px; background: linear-gradient(135deg, rgba(30,95,248,0.07), rgba(30,95,248,0.03));
+  border: 1px solid rgba(30,95,248,0.15);
+  border-radius: 14px; padding: 14px; flex-shrink: 0;
+}
+.pt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.pt-ava { width: 38px; height: 38px; border-radius: 50%; background: rgba(30,95,248,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.pt-name { font-size: 13px; font-weight: 700; }
+.pt-id { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+
+.pt-vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pt-vit { background: white; border-radius: 8px; padding: 7px 9px; }
+.pt-vit-v { font-size: 17px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--red); }
+.pt-vit-l { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
+
+/* DEVICE */
+.dev-widget {
+  margin: 6px 12px 14px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.dev-icon { font-size: 22px; }
+.dev-info { flex: 1; }
+.dev-name { font-size: 12px; font-weight: 700; }
+.dev-st { font-size: 10px; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+.batt { width: 36px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.batt-f { height: 100%; background: var(--green); border-radius: 4px; width: 76%; }
+
+/* CONTENT */
+.content { flex: 1; overflow-y: auto; padding: 24px; }
+
+/* PAGES */
+.pg { display: none; }
+.pg.on { display: block; }
+
+/* COMPONENTS */
+.pg-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+.pg-sub { font-size: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 22px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.card-hd {
+  padding: 18px 20px 0;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.card-title { font-size: 14px; font-weight: 700; }
+.card-sub { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+.card-bd { padding: 0 20px 20px; }
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.row { margin-bottom: 18px; }
+.row:last-child { margin-bottom: 0; }
+
+/* METRIC CARD */
+.mc {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mc:hover { transform: translateY(-2px); box-shadow: var(--shadow2); }
+.mc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--mc, var(--red)); border-radius: var(--radius) var(--radius) 0 0; }
+.mc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 10px; }
+.mc-val { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: var(--mc, var(--red)); line-height: 1; letter-spacing: -2px; }
+.mc-unit { font-size: 15px; font-weight: 500; color: var(--text3); margin-left: 4px; font-family: 'JetBrains Mono', monospace; }
+.mc-trend { font-size: 11px; color: var(--text2); margin-top: 8px; }
+.mc-chip { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
+.chip-ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(10,158,110,0.2); }
+.chip-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(224,120,0,0.2); }
+.chip-crit { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); animation: blink 1s step-start infinite; }
+.chip-info { background: rgba(30,95,248,0.08); color: var(--accent); border: 1px solid rgba(30,95,248,0.2); }
+
+/* ALERT ITEMS */
+.al-list { display: flex; flex-direction: column; gap: 8px; }
+.al {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--al-c, var(--text3));
+  background: var(--surface2); transition: background 0.15s;
+}
+.al:hover { background: var(--surface3); }
+.al.crit { --al-c: var(--red); background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+.al.warn { --al-c: var(--amber); background: var(--amber-bg); border-left-color: var(--amber); }
+.al.info { --al-c: var(--accent); background: rgba(30,95,248,0.05); border-left-color: var(--accent); }
+.al.ok { --al-c: var(--green); border-left-color: var(--green); }
+.al-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.al-body { flex: 1; }
+.al-title { font-size: 13px; font-weight: 600; }
+.al-det { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.al-time { font-size: 10px; color: var(--text4); font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+
+/* ECG */
+.ecg-box {
+  background: #060d1e; border-radius: 12px;
+  padding: 14px; position: relative; overflow: hidden;
+}
+.ecg-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(30,95,248,0.07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(30,95,248,0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.ecg-meta { display: flex; gap: 16px; margin-bottom: 10px; position: relative; z-index:1; flex-wrap: wrap; }
+.ecg-mi { font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+.ecg-ml { color: rgba(255,255,255,0.3); }
+.ecg-mv { color: rgba(255,255,255,0.85); font-weight: 500; }
+.ecg-lx { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.25); font-family: 'JetBrains Mono', monospace; margin-top: 6px; position: relative; z-index:1; }
+
+/* AI PANEL */
+.ai-panel {
+  background: linear-gradient(140deg, #0b1120 0%, #111e3a 50%, #1c0b2e 100%);
+  border-radius: var(--radius); padding: 22px; color: white;
+  position: relative; overflow: hidden;
+}
+.ai-panel::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(30,95,248,0.12) 0%, transparent 70%); }
+.aip-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.aip-icon { width: 40px; height: 40px; background: rgba(232,25,64,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.aip-title { font-size: 15px; font-weight: 700; }
+.aip-sub { font-size: 10px; color: rgba(255,255,255,0.35); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+.aip-score { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 700; color: var(--amber); line-height: 1; letter-spacing: -3px; margin-bottom: 4px; }
+.aip-level { font-size: 20px; font-weight: 700; color: var(--amber); }
+.aip-note { font-size: 11px; color: rgba(255,255,255,0.35); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+.aip-factors { display: flex; flex-direction: column; gap: 9px; margin: 16px 0; }
+.aip-f { display: flex; align-items: center; gap: 10px; }
+.aip-fl { font-size: 12px; color: rgba(255,255,255,0.55); flex: 1; }
+.aip-fb { flex: 2; height: 5px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+.aip-ff { height: 100%; border-radius: 100px; }
+.aip-fv { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.4); width: 28px; text-align: right; }
+.aip-warn { background: rgba(232,25,64,0.15); border: 1px solid rgba(232,25,64,0.25); border-radius: 10px; padding: 10px 14px; font-size: 12px; color: rgba(255,255,255,0.75); display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; line-height: 1.5; }
+
+/* MINI STATS */
+.mst-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 18px; }
+.mst { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.mst-l { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.6px; font-family: 'JetBrains Mono', monospace; margin-bottom: 5px; }
+.mst-v { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+.mst-s { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* MAP */
+.map-wrap { border-radius: 12px; overflow: hidden; background: #dde4ed; position: relative; }
+.map-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 10; }
+.map-pill {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 100px;
+  padding: 7px 14px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+  box-shadow: var(--shadow); cursor: pointer; transition: all 0.15s;
+}
+.map-pill:hover { background: var(--surface2); }
+.map-pill.on { background: var(--accent); color: white; border-color: var(--accent); }
+.map-info {
+  position: absolute; bottom: 12px; left: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+  box-shadow: var(--shadow2); z-index: 10; min-width: 240px;
+}
+.map-pt-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.map-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(30,95,248,0.2); animation: blink 1.5s ease-in-out infinite; }
+.map-pname { font-size: 13px; font-weight: 700; }
+.map-addr { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.map-dist { margin-top: 8px; font-size: 12px; color: var(--text2); }
+.map-dist strong { color: var(--red); }
+.map-hosp {
+  position: absolute; bottom: 12px; right: 12px;
+  background: var(--surface); border: 1px solid var(--red-border);
+  border-radius: 14px; padding: 12px 16px;
+  box-shadow: var(--shadow2); z-index: 10;
+}
+.map-hn { font-size: 12px; font-weight: 700; }
+.map-hd { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+/* BUTTONS */
+.btn { padding: 9px 18px; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all 0.15s; }
+.btn-primary { background: var(--accent); color: white; box-shadow: 0 4px 14px rgba(30,95,248,0.25); }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-red { background: var(--red); color: white; box-shadow: 0 4px 14px rgba(232,25,64,0.25); }
+.btn-red:hover { background: var(--red2); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+.btn-outline:hover { background: var(--surface2); }
+.btn-ghost { background: transparent; color: var(--text2); }
+.btn-ghost:hover { background: var(--surface2); }
+.btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+.btn-green { background: var(--green); color: white; }
+
+/* SOS */
+.sos-btn {
+  width: 100%; padding: 18px; background: linear-gradient(135deg, #c0102e, var(--red));
+  border: none; border-radius: 14px; color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  gap: 12px; box-shadow: 0 8px 32px rgba(232,25,64,0.35);
+  transition: all 0.2s; margin-bottom: 16px; letter-spacing: 0.3px;
+}
+.sos-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(232,25,64,0.5); }
+
+/* EMERGENCY BANNER */
+.em-banner {
+  background: linear-gradient(90deg, var(--red-bg), rgba(255,240,243,0.5));
+  border: 1px solid var(--red-border); border-radius: var(--radius);
+  padding: 14px 20px; display: flex; align-items: center; gap: 16px;
+  margin-bottom: 18px;
+  animation: emGlow 1.5s ease-in-out infinite;
+  display: none;
+}
+@keyframes emGlow { 0%,100%{border-color:rgba(232,25,64,0.2)} 50%{border-color:rgba(232,25,64,0.6);box-shadow:0 0 20px rgba(232,25,64,0.12)} }
+.em-icon { font-size: 28px; flex-shrink: 0; animation: shake 0.6s ease-in-out infinite; }
+@keyframes shake { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+.em-title { font-size: 15px; font-weight: 800; color: var(--red); }
+.em-detail { font-size: 12px; color: var(--text2); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.em-acts { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
+
+/* FAMILY GRID */
+.fam-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.fam-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.fam-card:hover { box-shadow: var(--shadow2); transform: translateY(-1px); }
+.fam-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.fam-ava { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.fam-name { font-size: 14px; font-weight: 700; }
+.fam-rel { font-size: 11px; color: var(--text3); }
+.fam-ph { font-size: 11px; color: var(--text2); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+.fam-st { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-top: 8px; }
+.on-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: blink 2s ease-in-out infinite; }
+.off-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text4); }
+.fam-acts { display: flex; gap: 6px; margin-top: 10px; }
+
+/* NOTIF */
+.ntf-list { display: flex; flex-direction: column; }
+.ntf-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.ntf-item:last-child { border-bottom: none; }
+.ntf-dot-col { display: flex; flex-direction: column; align-items: center; }
+.ntf-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.ntf-line { width: 1px; background: var(--border); flex: 1; min-height: 24px; margin-top: 4px; }
+.ntf-title { font-size: 13px; font-weight: 600; }
+.ntf-det { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.ntf-chs { display: flex; gap: 4px; margin-top: 6px; }
+.ntf-ch { padding: 2px 7px; border-radius: 4px; font-size: 9px; font-weight: 700; font-family: 'JetBrains Mono', monospace; background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+
+/* TABLE */
+.dtbl { width: 100%; border-collapse: collapse; }
+.dtbl th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text3); font-family: 'JetBrains Mono', monospace; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.dtbl td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.dtbl td:first-child { color: var(--text); font-weight: 600; }
+.dtbl tr:last-child td { border-bottom: none; }
+.dtbl tr:hover td { background: var(--surface2); }
+.dv { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+/* CHIP */
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.c-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.c-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(224,120,0,0.2); }
+.c-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(10,158,110,0.2); }
+.c-blue { background: rgba(30,95,248,0.08); color: var(--accent); border: 1px solid rgba(30,95,248,0.2); }
+
+/* ROLE TABS */
+.rtabs { display: flex; gap: 6px; background: var(--surface3); border-radius: 10px; padding: 4px; margin-bottom: 18px; width: fit-content; }
+.rtab { padding: 7px 16px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text3); transition: all 0.15s; }
+.rtab.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+/* ARCH */
+.arch-bg { background: var(--ink); border-radius: var(--radius); padding: 24px; }
+
+/* MODAL */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(11,17,32,0.5);
+  backdrop-filter: blur(5px); z-index: 8000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border-radius: 20px;
+  padding: 28px; width: 520px; max-width: 90vw;
+  box-shadow: var(--shadow3); transform: scale(0.95); transition: transform 0.2s;
+}
+.modal-bg.open .modal { transform: scale(1); }
+.modal-t { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.modal-s { font-size: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 20px; }
+.modal-g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.modal-st { background: var(--surface2); border-radius: 10px; padding: 12px; }
+.modal-sv { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+.modal-sl { font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+.modal-close { float: right; background: none; border: none; color: var(--text3); cursor: pointer; font-size: 22px; margin: -8px -6px 0 0; }
+.modal-acts { display: flex; gap: 10px; margin-top: 20px; }
+.modal-acts .btn { flex: 1; padding: 12px; }
+
+/* TOAST */
+.toast-wrap { position: fixed; top: 74px; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 9000; width: 330px; }
+.toast {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px 15px;
+  display: flex; align-items: flex-start; gap: 11px;
+  box-shadow: var(--shadow3);
+  animation: toastIn 0.35s cubic-bezier(0.16,1,0.3,1);
+  border-left: 3px solid var(--tc, var(--accent));
+}
+.toast.crit { --tc: var(--red); background: var(--red-bg); }
+.toast.warn { --tc: var(--amber); background: var(--amber-bg); }
+.toast.ok { --tc: var(--green); background: var(--green-bg); }
+@keyframes toastIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+.t-ico { font-size: 19px; flex-shrink: 0; }
+.t-title { font-size: 13px; font-weight: 700; }
+.t-sub { font-size: 11px; color: var(--text2); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.t-close { margin-left: auto; background: none; border: none; color: var(--text3); cursor: pointer; font-size: 16px; flex-shrink: 0; }
+
+/* LIVE INDICATOR */
+.live-ind { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 100px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     LOGIN
+═══════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-left">
+    <div class="ll-content">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+        </div>
+        <div class="brand-name">Yurak<em>Nazorat</em> Pro</div>
+      </div>
+
+      <div class="login-headline">
+        Hayotingizni<br><span>real vaqtda</span><br>himoya qiling
+      </div>
+      <div class="login-desc">
+        Aqlli uzuk yoki bilaguzuk orqali yurak urishi, qon bosimi va yurak ritmi 24/7 nazorat qilinadi. Xavfli holat aniqlansa, oila va shifoxonaga darhol xabar yuboriladi.
+      </div>
+
+      <div class="feature-pills">
+        <div class="feature-pill">
+          <span class="fp-icon">❤️</span>
+          Uzluksiz 24/7 monitoring
+          <div class="fp-dot"></div>
+        </div>
+        <div class="feature-pill">
+          <span class="fp-icon">📍</span>
+          Real vaqt GPS joylashuv
+          <div class="fp-dot"></div>
+        </div>
+        <div class="feature-pill">
+          <span class="fp-icon">🚨</span>
+          Avtomatik favqulodda ogohlantirish
+          <div class="fp-dot"></div>
+        </div>
+        <div class="feature-pill">
+          <span class="fp-icon">🧠</span>
+          Sun'iy intellekt xavf tahlili
+          <div class="fp-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <!-- STEP 1 -->
+      <div class="lstep active" id="ls1">
+        <div class="lf-title">Xavfsiz kirish</div>
+        <div class="lf-sub">Tibbiy darajadagi autentifikatsiya</div>
+
+        <div class="role-grid">
+          <div class="role-card active" onclick="selRole(this,'bemor')">
+            <div class="rc-icon">🫀</div>
+            <div><div class="rc-name">Bemor</div><div class="rc-desc">Asosiy foydalanuvchi</div></div>
+          </div>
+          <div class="role-card" onclick="selRole(this,'oila')">
+            <div class="rc-icon">👨‍👩‍👧</div>
+            <div><div class="rc-name">Oila a'zosi</div><div class="rc-desc">Kuzatuvchi</div></div>
+          </div>
+          <div class="role-card" onclick="selRole(this,'shifokor')">
+            <div class="rc-icon">👨‍⚕️</div>
+            <div><div class="rc-name">Shifokor</div><div class="rc-desc">Tibbiy xodim</div></div>
+          </div>
+          <div class="role-card" onclick="selRole(this,'admin')">
+            <div class="rc-icon">⚙️</div>
+            <div><div class="rc-name">Administrator</div><div class="rc-desc">Tizim boshqaruvi</div></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">Telefon raqam</div>
+          <input type="tel" class="field-input" placeholder="+998 90 123 45 67" id="phoneInp">
+        </div>
+
+        <button class="submit-btn" onclick="sendOtp()">SMS orqali OTP yuborish →</button>
+        <div class="otp-note">Raqamingiz faqat xavfsiz OTP tasdiqlash uchun ishlatiladi</div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="lstep" id="ls2">
+        <div class="lf-title">OTP kodni kiriting</div>
+        <div class="lf-sub">Yuborildi: <strong id="phoneDisp">+998 90 123 45 67</strong></div>
+
+        <div class="field-group">
+          <div class="field-label">6 xonali tasdiqlash kodi</div>
+          <div class="otp-row">
+            <input type="text" class="otp-cell" maxlength="1" id="o1" oninput="oNext(this,'o2')">
+            <input type="text" class="otp-cell" maxlength="1" id="o2" oninput="oNext(this,'o3')">
+            <input type="text" class="otp-cell" maxlength="1" id="o3" oninput="oNext(this,'o4')">
+            <input type="text" class="otp-cell" maxlength="1" id="o4" oninput="oNext(this,'o5')">
+            <input type="text" class="otp-cell" maxlength="1" id="o5" oninput="oNext(this,'o6')">
+            <input type="text" class="otp-cell" maxlength="1" id="o6" oninput="if(this.value.length>=1)setTimeout(doLogin,200)">
+          </div>
+        </div>
+
+        <button class="submit-btn" onclick="doLogin()">Tasdiqlash va kirish →</button>
+        <div class="otp-note">Demo OTP: <strong>4 8 2 9 1 6</strong> — 3 soniyada avtomatik to'ldiriladi</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     APP
+═══════════════════════════ -->
+<div id="app">
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+      </div>
+      <div class="hdr-brand-name">Yurak<em>Nazorat</em></div>
+    </div>
+
+    <div class="hdr-search">
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Bemorlar, ogohlantirishlar, hisobotlar…
+    </div>
+
+    <div class="hdr-right">
+      <div class="live-chip">
+        <div class="live-dot"></div>
+        JONLI MONITORING
+      </div>
+      <div class="icon-btn" onclick="navTo('ogohlantirishlar')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-badge"></div>
+      </div>
+      <div class="icon-btn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      </div>
+      <div class="usr-avatar" id="usrAva">BM</div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sb-section">
+        <div class="sb-label">Monitoring</div>
+        <div class="nav-link on" onclick="navTo('dashboard',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </div>
+        <div class="nav-link" onclick="navTo('vitals',this)">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Jonli ko'rsatkichlar
+        </div>
+        <div class="nav-link" onclick="navTo('xarita',this)">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jonli joylashuv
+        </div>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-section">
+        <div class="sb-label">Sog'liq</div>
+        <div class="nav-link" onclick="navTo('tarix',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Sog'liq tarixi
+        </div>
+        <div class="nav-link" onclick="navTo('ogohlantirishlar',this)">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Ogohlantirishlar
+          <span class="nb">3</span>
+        </div>
+        <div class="nav-link" onclick="navTo('ai',this)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          AI tahlil
+        </div>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-section">
+        <div class="sb-label">Odamlar</div>
+        <div class="nav-link" onclick="navTo('oila',this)">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Oila a'zolari
+        </div>
+        <div class="nav-link" onclick="navTo('bildirishnomalar',this)">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.27a16 16 0 0 0 5.82 5.82l1.17-1.17a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 15z"/></svg>
+          Bildirishnomalar
+        </div>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-section">
+        <div class="sb-label">Tizim</div>
+        <div class="nav-link" onclick="navTo('bulut',this)">
+          <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+          Bulut va xavfsizlik
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <!-- PATIENT WIDGET -->
+      <div class="pt-widget">
+        <div class="pt-head">
+          <div class="pt-ava">👤</div>
+          <div>
+            <div class="pt-name">Alisher Karimov</div>
+            <div class="pt-id">HG-7741 · Aqlli uzuk</div>
+          </div>
+        </div>
+        <div class="pt-vitals">
+          <div class="pt-vit">
+            <div class="pt-vit-v" id="sbHR">72</div>
+            <div class="pt-vit-l">bpm</div>
+          </div>
+          <div class="pt-vit">
+            <div class="pt-vit-v" id="sbBP" style="font-size:13px;color:var(--accent)">136/87</div>
+            <div class="pt-vit-l">mmHg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dev-widget">
+        <div class="dev-icon">💍</div>
+        <div class="dev-info">
+          <div class="dev-name">SmartRing v2</div>
+          <div class="dev-st">● Ulangan · LTE</div>
+        </div>
+        <div class="batt"><div class="batt-f"></div></div>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div class="pg on" id="pg-dashboard">
+        <div class="em-banner" id="emBanner">
+          <div class="em-icon">🚨</div>
+          <div>
+            <div class="em-title">KRITIK — Yurak ritmi buzilishi aniqlandi</div>
+            <div class="em-detail">YU: 44 urish/min · QB: 143/94 · Bradikardiya · Joylashuv yuborildi · 2 daqiqa oldin</div>
+          </div>
+          <div class="em-acts">
+            <button class="btn btn-red btn-sm">📞 TYY ga qo'ng'iroq</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('emBanner').style.display='none'">Yopish</button>
+          </div>
+        </div>
+
+        <div class="pg-title">Sog'liq ko'rsatkichlari</div>
+        <div class="pg-sub">Bemor: Alisher Karimov · Oxirgi sinxronizatsiya: <span id="lastSync">hozir</span></div>
+
+        <!-- MINI STATS -->
+        <div class="mst-row">
+          <div class="mst">
+            <div class="mst-l">Qurilma holati</div>
+            <div class="mst-v" style="color:var(--green);font-size:15px;">● Onlayn</div>
+            <div class="mst-s">Batareya 76% · LTE</div>
+          </div>
+          <div class="mst">
+            <div class="mst-l">Monitoring vaqti</div>
+            <div class="mst-v" style="font-size:16px;">18s 24d</div>
+            <div class="mst-s">Bugun uzluksiz</div>
+          </div>
+          <div class="mst">
+            <div class="mst-l">Bugungi ogohlantirishlar</div>
+            <div class="mst-v" style="color:var(--amber)">3</div>
+            <div class="mst-s">1 kritik, 2 ogohlantirish</div>
+          </div>
+          <div class="mst">
+            <div class="mst-l">Xavf darajasi</div>
+            <div class="mst-v" style="color:var(--amber)">O'rtacha</div>
+            <div class="mst-s">AI ball: 35/100</div>
+          </div>
+        </div>
+
+        <!-- VITALS -->
+        <div class="g4 row">
+          <div class="mc" style="--mc:var(--red)">
+            <div class="mc-label">❤️ Yurak urishi</div>
+            <div><span class="mc-val" id="dHR">72</span><span class="mc-unit">u/min</span></div>
+            <div class="mc-trend">↗ Normal diapazon (60–100)</div>
+            <div class="mc-chip chip-ok">NORMAL</div>
+          </div>
+          <div class="mc" style="--mc:var(--accent)">
+            <div class="mc-label">🩺 Qon bosimi</div>
+            <div>
+              <span class="mc-val" id="dBPS" style="font-size:34px;color:var(--accent)">136</span>
+              <span style="font-family:'JetBrains Mono',monospace;color:var(--text3)">/</span>
+              <span class="mc-val" id="dBPD" style="font-size:28px;color:var(--accent)">87</span>
+              <span class="mc-unit">mmHg</span>
+            </div>
+            <div class="mc-trend">↑ 1-bosqich gipertenziya</div>
+            <div class="mc-chip chip-warn">YUQORI</div>
+          </div>
+          <div class="mc" style="--mc:var(--green)">
+            <div class="mc-label">🫁 Qon kislorodi SpO₂</div>
+            <div><span class="mc-val" id="dO2" style="color:var(--green)">97</span><span class="mc-unit">%</span></div>
+            <div class="mc-trend">↔ Normal (&gt;95%)</div>
+            <div class="mc-chip chip-ok">NORMAL</div>
+          </div>
+          <div class="mc" style="--mc:var(--amber)">
+            <div class="mc-label">📊 YUV (HRV)</div>
+            <div><span class="mc-val" id="dHRV" style="color:var(--amber)">28</span><span class="mc-unit">ms</span></div>
+            <div class="mc-trend">↓ Bazadan past (40ms)</div>
+            <div class="mc-chip chip-warn">KUZATISH</div>
+          </div>
+        </div>
+
+        <!-- ECG + AI -->
+        <div class="g2 row">
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">EKG Ritm tasmasi</div>
+                <div class="card-sub">Real vaqt · 25mm/s · II qo'rg'oshin</div>
+              </div>
+              <div class="live-ind"><div class="live-dot"></div> JONLI</div>
+            </div>
+            <div class="card-bd">
+              <div class="ecg-box">
+                <div class="ecg-grid"></div>
+                <div class="ecg-meta">
+                  <div class="ecg-mi"><span class="ecg-ml">Ritm: </span><span class="ecg-mv">Normal Sinus</span></div>
+                  <div class="ecg-mi"><span class="ecg-ml">RR: </span><span class="ecg-mv">833ms</span></div>
+                  <div class="ecg-mi"><span class="ecg-ml">QRS: </span><span class="ecg-mv">82ms</span></div>
+                  <div class="ecg-mi"><span class="ecg-ml">QTc: </span><span class="ecg-mv">420ms</span></div>
+                </div>
+                <canvas id="ecg1" height="80" style="width:100%;height:80px;position:relative;z-index:1;display:block;"></canvas>
+                <div class="ecg-lx"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-panel">
+            <div class="aip-hd">
+              <div class="aip-icon">🧠</div>
+              <div>
+                <div class="aip-title">AI Xavf baholash</div>
+                <div class="aip-sub">YurakNazorat ML · Har 30s yangilanadi</div>
+              </div>
+            </div>
+            <div class="aip-score">35</div>
+            <div class="aip-level">O'rtacha xavf</div>
+            <div class="aip-note">100 dan · Yoshi 71 · Erkak · Yurak kasalligi tarixi</div>
+            <div class="aip-factors">
+              <div class="aip-f"><div class="aip-fl">Qon bosimi</div><div class="aip-fb"><div class="aip-ff" style="width:65%;background:#e07800"></div></div><div class="aip-fv">65%</div></div>
+              <div class="aip-f"><div class="aip-fl">YUV pasayishi</div><div class="aip-fb"><div class="aip-ff" style="width:55%;background:#e07800"></div></div><div class="aip-fv">55%</div></div>
+              <div class="aip-f"><div class="aip-fl">Yurak urishi</div><div class="aip-fb"><div class="aip-ff" style="width:30%;background:#0a9e6e"></div></div><div class="aip-fv">30%</div></div>
+              <div class="aip-f"><div class="aip-fl">SpO₂ darajasi</div><div class="aip-fb"><div class="aip-ff" style="width:18%;background:#0a9e6e"></div></div><div class="aip-fv">18%</div></div>
+            </div>
+            <div class="aip-warn">⚠️ Yuqori QB + past YUV — yurak-qon tomir stressi ko'rsatkichi. Dr. Rahimov bilan dori dozasini ko'rib chiqish tavsiya etiladi.</div>
+          </div>
+        </div>
+
+        <!-- TREND + ALERTS -->
+        <div class="g2 row">
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">24 soatlik trend</div>
+                <div class="card-sub">Yurak urishi, QB va SpO₂</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <span class="chip c-red">YU</span>
+                <span class="chip c-blue">QB</span>
+                <span class="chip c-green">SpO₂</span>
+              </div>
+            </div>
+            <div class="card-bd">
+              <canvas id="trendCnv" height="150" style="width:100%;height:150px;display:block;"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">So'nggi ogohlantirishlar</div>
+              <button class="btn btn-ghost btn-sm" onclick="navTo('ogohlantirishlar')">Barchasi →</button>
+            </div>
+            <div class="card-bd">
+              <div class="al-list">
+                <div class="al crit">
+                  <div class="al-icon">🚨</div>
+                  <div class="al-body"><div class="al-title">Yurak urishi 44 u/min ga tushdi</div><div class="al-det">Bradikardiya · TYY + oila xabardor · GPS yuborildi</div></div>
+                  <div class="al-time">23:52</div>
+                </div>
+                <div class="al warn">
+                  <div class="al-icon">⚠️</div>
+                  <div class="al-body"><div class="al-title">QB yuqori — 142/91 mmHg</div><div class="al-det">1-bosqich gipertenziya · Dr. Rahimov xabardor</div></div>
+                  <div class="al-time">09:14</div>
+                </div>
+                <div class="al info">
+                  <div class="al-icon">ℹ️</div>
+                  <div class="al-body"><div class="al-title">Qurilma muvaffaqiyatli sinxronlandi</div><div class="al-det">SmartRing v2 · Barcha sensorlar ishlaydi</div></div>
+                  <div class="al-time">08:01</div>
+                </div>
+                <div class="al ok">
+                  <div class="al-icon">✅</div>
+                  <div class="al-body"><div class="al-title">Ertalabki ko'rsatkichlar normal</div><div class="al-det">Barcha parametrlar me'yor doirasida</div></div>
+                  <div class="al-time">07:30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="sos-btn" onclick="triggerSOS()">
+            🆘 FAVQULODDA OGOHLANTIRISH — TYY va Oilaga yuborish
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ VITALS ══ -->
+      <div class="pg" id="pg-vitals">
+        <div class="pg-title">Jonli ko'rsatkichlar</div>
+        <div class="pg-sub">SmartRing v2 dan real vaqt ma'lumotlari · Har 1.2 soniyada yangilanadi</div>
+
+        <div class="g2 row">
+          <div class="mc" style="--mc:var(--red);padding:28px;">
+            <div class="mc-label">❤️ Yurak urishi</div>
+            <div><span class="mc-val" id="vHR" style="font-size:72px;">72</span><span class="mc-unit" style="font-size:22px;margin-bottom:12px;display:inline-block;">u/min</span></div>
+            <div class="mc-trend" style="font-size:13px;">Normal sinus ritmi · Bugungi diapazon: 58–94 u/min</div>
+            <div class="mc-chip chip-ok" style="font-size:12px;margin-top:10px;">NORMAL</div>
+            <canvas id="spHR" height="50" style="width:100%;height:50px;margin-top:14px;display:block;"></canvas>
+          </div>
+          <div class="mc" style="--mc:var(--accent);padding:28px;">
+            <div class="mc-label">🩺 Qon bosimi</div>
+            <div>
+              <span class="mc-val" id="vBPS" style="font-size:56px;color:var(--accent)">136</span>
+              <span style="font-family:'JetBrains Mono',monospace;color:var(--text3);font-size:32px;">/</span>
+              <span class="mc-val" id="vBPD" style="font-size:44px;color:var(--accent)">87</span>
+              <span class="mc-unit" style="font-size:18px;display:inline-block;margin-bottom:12px;">mmHg</span>
+            </div>
+            <div class="mc-trend" style="font-size:13px;">1-bosqich gipertenziya · Sistolik chegara: 140</div>
+            <div class="mc-chip chip-warn" style="font-size:12px;margin-top:10px;">YUQORI</div>
+            <canvas id="spBP" height="50" style="width:100%;height:50px;margin-top:14px;display:block;"></canvas>
+          </div>
+        </div>
+
+        <div class="g4 row">
+          <div class="mc" style="--mc:var(--green)"><div class="mc-label">SpO₂</div><span class="mc-val" id="vO2" style="color:var(--green)">97</span><span class="mc-unit">%</span><div class="mc-chip chip-ok">NORMAL</div></div>
+          <div class="mc" style="--mc:var(--amber)"><div class="mc-label">YUV (HRV)</div><span class="mc-val" id="vHRV" style="color:var(--amber)">28</span><span class="mc-unit">ms</span><div class="mc-chip chip-warn">PAST</div></div>
+          <div class="mc" style="--mc:var(--purple)"><div class="mc-label">Tana harorati</div><span class="mc-val" style="color:var(--purple);font-size:36px;">36.8</span><span class="mc-unit">°C</span><div class="mc-chip chip-ok">NORMAL</div></div>
+          <div class="mc" style="--mc:var(--text3)"><div class="mc-label">Bugungi qadamlar</div><span class="mc-val" style="color:var(--text2);font-size:32px;">1,284</span><div class="mc-trend" style="margin-top:8px;">Maqsad: 5,000</div></div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd">
+            <div><div class="card-title">To'liq EKG Monitori</div><div class="card-sub">Uzluksiz yozuv · Sinus ritmi tasdiqlandi · AFib aniqlanmadi</div></div>
+            <div class="live-ind"><div class="live-dot"></div> YOZILMOQDA</div>
+          </div>
+          <div class="card-bd">
+            <div class="ecg-box">
+              <div class="ecg-grid"></div>
+              <div class="ecg-meta">
+                <div class="ecg-mi"><span class="ecg-ml">Ritm: </span><span class="ecg-mv">Normal Sinus</span></div>
+                <div class="ecg-mi"><span class="ecg-ml">RR: </span><span class="ecg-mv">833ms</span></div>
+                <div class="ecg-mi"><span class="ecg-ml">QRS: </span><span class="ecg-mv">82ms</span></div>
+                <div class="ecg-mi"><span class="ecg-ml">P-R: </span><span class="ecg-mv">160ms</span></div>
+                <div class="ecg-mi"><span class="ecg-ml">QTc: </span><span class="ecg-mv">420ms</span></div>
+                <div class="ecg-mi"><span class="ecg-ml">AFib: </span><span class="ecg-mv" style="color:#0a9e6e">Aniqlanmadi</span></div>
+              </div>
+              <canvas id="ecg2" height="100" style="width:100%;height:100px;position:relative;z-index:1;display:block;"></canvas>
+              <div class="ecg-lx"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ XARITA ══ -->
+      <div class="pg" id="pg-xarita">
+        <div class="pg-title">Jonli joylashuv</div>
+        <div class="pg-sub">GPS · ±3m aniqlik · Har 5 soniyada yangilanadi</div>
+
+        <div class="card row" style="overflow:visible;">
+          <div class="card-hd">
+            <div><div class="card-title">Bemor joylashuvi</div><div class="card-sub">Alisher Karimov · SmartRing GPS</div></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm">📍 Markazga</button>
+              <button class="btn btn-outline btn-sm">🗺 Yo'ldosh</button>
+              <button class="btn btn-red btn-sm">🚑 Shifoxonaga yo'l</button>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              <div class="map-pill on">📍 Jonli joylashuv</div>
+              <div class="map-pill">🗺 Harakat tarixi</div>
+              <div class="map-pill">🏠 Uy zonasi</div>
+              <div class="map-pill">🚑 Yaqin TYY</div>
+            </div>
+            <div class="map-wrap" style="height:420px;">
+              <canvas id="mapCnv" style="width:100%;height:100%;display:block;"></canvas>
+              <div class="map-info">
+                <div class="map-pt-row">
+                  <div class="map-dot"></div>
+                  <div class="map-pname">Alisher Karimov</div>
+                  <span class="chip c-green" style="margin-left:auto;font-size:9px;">● GPS LOCK</span>
+                </div>
+                <div class="map-addr">📍 Navruz ko'chasi 14, 3-xonadon<br>Toshkent, Yunusobod, 100093</div>
+                <div class="map-dist" style="margin-top:8px;">Yaqin shifoxona: <strong>1-shahar klinik shifoxona — 0.7 km</strong></div>
+              </div>
+              <div class="map-hosp">
+                <div class="map-hn">🏥 1-Shahar Klinik Shifoxona</div>
+                <div class="map-hd">Shoshilinch bo'lim · 0.7 km · ~6 daqiqa</div>
+                <button class="btn btn-red btn-sm" style="margin-top:8px;width:100%;">🚑 Yo'l ko'rsatish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd"><div class="card-title">Bugungi harakat tarixi</div></div>
+          <div class="card-bd">
+            <table class="dtbl">
+              <thead><tr><th>Vaqt</th><th>Joylashuv</th><th>Faoliyat</th><th>YU</th><th>Holat</th></tr></thead>
+              <tbody>
+                <tr><td>Hozir</td><td class="dv">Navruz k. 14</td><td>Uy · Dam olish</td><td class="dv" style="color:var(--green)">72 u/min</td><td><span class="chip c-green">Normal</span></td></tr>
+                <tr><td>14:30</td><td class="dv">Navro'z bog'i</td><td>Yurish</td><td class="dv" style="color:var(--amber)">94 u/min</td><td><span class="chip c-green">Normal</span></td></tr>
+                <tr><td>12:00</td><td class="dv">Navruz k. 14</td><td>Uy · Tushlik</td><td class="dv">68 u/min</td><td><span class="chip c-green">Normal</span></td></tr>
+                <tr><td>09:30</td><td class="dv">1-Shahar shifoxona</td><td>Shifokor ko'rikuvidan</td><td class="dv">76 u/min</td><td><span class="chip c-green">Normal</span></td></tr>
+                <tr><td>07:00</td><td class="dv">Navruz k. 14</td><td>Uy · Ertalab</td><td class="dv">62 u/min</td><td><span class="chip c-green">Normal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ OGOHLANTIRISHLAR ══ -->
+      <div class="pg" id="pg-ogohlantirishlar">
+        <div class="pg-title">Ogohlantirishlar markazi</div>
+        <div class="pg-sub">Barcha tizim, sog'liq va favqulodda ogohlantirishlar</div>
+
+        <div class="rtabs">
+          <div class="rtab on">Barchasi</div>
+          <div class="rtab">Kritik</div>
+          <div class="rtab">Ogohlantirishlar</div>
+          <div class="rtab">Ma'lumot</div>
+        </div>
+
+        <div class="al-list row">
+          <div class="al crit">
+            <div class="al-icon">🚨</div>
+            <div class="al-body">
+              <div class="al-title">KRITIK — Bradikardiya: Yurak urishi 44 u/min</div>
+              <div class="al-det">Chegara: &lt;50 u/min · Davomiyligi: 2d 14s · Sarah, Tom, Dr. Chen, Yale ED ga yuborildi</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <div class="al-time">23:52</div>
+              <button class="btn btn-outline btn-sm" onclick="openModal()">Batafsil</button>
+            </div>
+          </div>
+          <div class="al warn">
+            <div class="al-icon">⚠️</div>
+            <div class="al-body"><div class="al-title">Qon bosimi yuqori — 142/91 mmHg</div><div class="al-det">Sistolik ≥140 chegara · Dr. Rahimov xabardor etildi</div></div>
+            <div class="al-time">09:14</div>
+          </div>
+          <div class="al warn">
+            <div class="al-icon">📉</div>
+            <div class="al-body"><div class="al-title">YUV pasayishi — 24ms (baza: 40ms)</div><div class="al-det">AI erta ogohlantirish · Yurak hurujidan oldingi belgi bo'lishi mumkin</div></div>
+            <div class="al-time">08:45</div>
+          </div>
+          <div class="al info">
+            <div class="al-icon">🔋</div>
+            <div class="al-body"><div class="al-title">Qurilma batareyasi kam — 20%</div><div class="al-det">SmartRing v2 · Zaryadlash eslatmasi yuborildi</div></div>
+            <div class="al-time">08:12</div>
+          </div>
+          <div class="al ok">
+            <div class="al-icon">✅</div>
+            <div class="al-body"><div class="al-title">Ertalabki ko'rsatkichlar — Barchasi normal</div><div class="al-det">YU: 62 u/min · QB: 134/86 · SpO₂: 98% · YUV: 34ms</div></div>
+            <div class="al-time">07:30</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AI ══ -->
+      <div class="pg" id="pg-ai">
+        <div class="pg-title">AI Sog'liq Tahlili</div>
+        <div class="pg-sub">YurakNazorat ML · Anomaliya aniqlash va bashoratli ogohlantirishlar</div>
+
+        <div class="g2 row">
+          <div class="ai-panel">
+            <div class="aip-hd"><div class="aip-icon">🧠</div><div><div class="aip-title">Joriy xavf baholash</div><div class="aip-sub">Har 30 soniyada yangilanadi</div></div></div>
+            <div class="aip-score">35</div>
+            <div class="aip-level">O'rtacha xavf</div>
+            <div class="aip-note">100 dan · Yoshi 71 · Erkak · Yurak kasalligi tarixi</div>
+            <div class="aip-factors">
+              <div class="aip-f"><div class="aip-fl">QB namunasi</div><div class="aip-fb"><div class="aip-ff" style="width:65%;background:#e07800"></div></div><div class="aip-fv">65%</div></div>
+              <div class="aip-f"><div class="aip-fl">YUV pasayishi</div><div class="aip-fb"><div class="aip-ff" style="width:55%;background:#e07800"></div></div><div class="aip-fv">55%</div></div>
+              <div class="aip-f"><div class="aip-fl">Ritm sifati</div><div class="aip-fb"><div class="aip-ff" style="width:25%;background:#0a9e6e"></div></div><div class="aip-fv">25%</div></div>
+              <div class="aip-f"><div class="aip-fl">SpO₂ barqarorligi</div><div class="aip-fb"><div class="aip-ff" style="width:15%;background:#0a9e6e"></div></div><div class="aip-fv">15%</div></div>
+              <div class="aip-f"><div class="aip-fl">Faollik darajasi</div><div class="aip-fb"><div class="aip-ff" style="width:40%;background:#e07800"></div></div><div class="aip-fv">40%</div></div>
+            </div>
+            <div class="aip-warn">⚠️ Yuqori xavf oynasi: 22:00–02:00 — tarixiy namunaga asosan. Kuchaytirilgan monitoring tavsiya etiladi.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div class="card-title">Faol AI aniqlash qoidalari</div><span class="chip c-green">12 Qoida</span></div>
+            <div class="card-bd">
+              <div class="al-list">
+                <div class="al ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">Bradikardiya aniqlash</div><div class="al-det">YU &lt; 50 u/min &gt;60s → KRITIK ogohlantirish</div></div></div>
+                <div class="al ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">Taxikardiya aniqlash</div><div class="al-det">YU &gt; 130 u/min tinchlikda → OGOHLANTIRISH</div></div></div>
+                <div class="al ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">Yurak to'xtashi xavfi</div><div class="al-det">Signal yo'q &gt;10s → FAVQULODDA</div></div></div>
+                <div class="al ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">AFib namunasini tanish</div><div class="al-det">Noto'g'ri RR intervallari → KRITIK</div></div></div>
+                <div class="al ok"><div class="al-icon">✅</div><div class="al-body"><div class="al-title">Gipertenziv kriz</div><div class="al-det">QB &gt; 180/120 → FAVQULODDA</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd"><div class="card-title">7 kunlik xavf trendi</div><div class="card-sub">AI bashorat qilingan yurak-qon tomir xavfi balli</div></div>
+          <div class="card-bd"><canvas id="riskCnv" height="140" style="width:100%;height:140px;display:block;"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ══ OILA ══ -->
+      <div class="pg" id="pg-oila">
+        <div class="pg-title">Oila monitoringi</div>
+        <div class="pg-sub">Ro'yxatdan o'tgan kontaktlar · OTP tasdiqlangan · Rolga asoslangan kirish</div>
+
+        <div style="display:flex;gap:10px;margin-bottom:18px;align-items:center;">
+          <button class="btn btn-primary">+ Oila a'zosi qo'shish</button>
+          <button class="btn btn-outline">SMS taklif yuborish</button>
+          <div style="margin-left:auto;font-size:12px;color:var(--text3);font-family:'JetBrains Mono',monospace;">Yangi a'zolarni bemor tasdiqlashi kerak</div>
+        </div>
+
+        <div class="fam-grid row">
+          <div class="fam-card">
+            <div class="fam-top"><div class="fam-ava" style="background:#fff3cd;">👩</div><div><div class="fam-name">Malika Karimova</div><div class="fam-rel">Qizi · Asosiy kontakt</div></div></div>
+            <div class="fam-ph">📱 +998 90 123 45 67</div>
+            <div class="fam-st"><div class="on-dot"></div><span style="font-size:11px;">Onlayn — Dashboard ko'rmoqda</span></div>
+            <div style="display:flex;gap:6px;margin-top:8px;"><span class="chip c-green">Tasdiqlangan</span><span class="chip c-blue">OTP Verified</span></div>
+            <div class="fam-acts"><button class="btn btn-outline btn-sm">Kirish</button><button class="btn btn-ghost btn-sm">📞</button></div>
+          </div>
+
+          <div class="fam-card">
+            <div class="fam-top"><div class="fam-ava" style="background:#cce5ff;">👦</div><div><div class="fam-name">Bobur Karimov</div><div class="fam-rel">O'g'li · Ikkinchi kontakt</div></div></div>
+            <div class="fam-ph">📱 +998 91 234 56 78</div>
+            <div class="fam-st"><div class="off-dot"></div><span style="font-size:11px;color:var(--text3);">Offlayn · 2 soat oldin</span></div>
+            <div style="display:flex;gap:6px;margin-top:8px;"><span class="chip c-green">Tasdiqlangan</span><span class="chip c-blue">OTP Verified</span></div>
+            <div class="fam-acts"><button class="btn btn-outline btn-sm">Kirish</button><button class="btn btn-ghost btn-sm">📞</button></div>
+          </div>
+
+          <div class="fam-card">
+            <div class="fam-top"><div class="fam-ava" style="background:#d4edda;">👨‍⚕️</div><div><div class="fam-name">Dr. Aziz Rahimov</div><div class="fam-rel">Kardiolog · 1-Shahar shifoxona</div></div></div>
+            <div class="fam-ph">📱 +998 97 345 67 89</div>
+            <div class="fam-st"><div class="on-dot"></div><span style="font-size:11px;">Navbatchi</span></div>
+            <div style="display:flex;gap:6px;margin-top:8px;"><span class="chip c-green">Tasdiqlangan</span><span class="chip c-red">Shifokor</span></div>
+            <div class="fam-acts"><button class="btn btn-outline btn-sm">Tibbiy kirish</button><button class="btn btn-ghost btn-sm">📟</button></div>
+          </div>
+
+          <div class="fam-card">
+            <div class="fam-top"><div class="fam-ava" style="background:#f8d7da;">👩‍🦳</div><div><div class="fam-name">Gulnora Yusupova</div><div class="fam-rel">Hamshira · Kunlik</div></div></div>
+            <div class="fam-ph">📱 +998 93 456 78 90</div>
+            <div class="fam-st"><div class="on-dot"></div><span style="font-size:11px;">Navbatda — Uyda</span></div>
+            <div style="display:flex;gap:6px;margin-top:8px;"><span class="chip c-green">Tasdiqlangan</span><span class="chip c-amber">Hamshira</span></div>
+            <div class="fam-acts"><button class="btn btn-outline btn-sm">Kirish</button><button class="btn btn-ghost btn-sm">📞</button></div>
+          </div>
+
+          <div class="fam-card" style="border-style:dashed;border-color:var(--border2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;min-height:180px;">
+            <div style="font-size:32px;color:var(--text4)">+</div>
+            <div style="font-weight:700;color:var(--text2)">A'zo qo'shish</div>
+            <div style="font-size:11px;color:var(--text3);text-align:center;">Telefon raqam kiriting<br>OTP tasdiqlash yuboriladi</div>
+          </div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd"><div class="card-title">Ma'lumotlarga kirish huquqlari</div><div class="card-sub">Rolga asoslangan nazorat · HIPAA muvofiq</div></div>
+          <div class="card-bd">
+            <table class="dtbl">
+              <thead><tr><th>A'zo</th><th>Rol</th><th>Jonli ko'rsatkichlar</th><th>Joylashuv</th><th>Tarix</th><th>EKG</th><th>Ogohlantirishlar</th></tr></thead>
+              <tbody>
+                <tr><td>Malika Karimova</td><td><span class="chip c-amber">Oila</span></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td></tr>
+                <tr><td>Bobur Karimov</td><td><span class="chip c-amber">Oila</span></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+                <tr><td>Dr. A. Rahimov</td><td><span class="chip c-red">Shifokor</span></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+                <tr><td>G. Yusupova</td><td><span class="chip c-blue">Hamshira</span></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TARIX ══ -->
+      <div class="pg" id="pg-tarix">
+        <div class="pg-title">Sog'liq tarixi</div>
+        <div class="pg-sub">To'liq tibbiy yozuvlar · Trend tahlili · Kunlik hisobotlar</div>
+
+        <div class="card row">
+          <div class="card-hd">
+            <div class="card-title">7 kunlik umumiy ko'rinish</div>
+            <div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm">7 kun</button><button class="btn btn-outline btn-sm">30 kun</button><button class="btn btn-outline btn-sm">PDF eksport</button></div>
+          </div>
+          <div class="card-bd"><canvas id="weekCnv" height="160" style="width:100%;height:160px;display:block;"></canvas></div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd"><div class="card-title">Kunlik ko'rsatkichlar jurnali</div></div>
+          <div class="card-bd">
+            <table class="dtbl">
+              <thead><tr><th>Sana</th><th>O'rtacha YU</th><th>QB (O'rtacha)</th><th>SpO₂</th><th>YUV</th><th>Ogohlantirishlar</th><th>AI xavf</th></tr></thead>
+              <tbody>
+                <tr><td>Bugun</td><td class="dv">72 u/min</td><td class="dv">136/87</td><td class="dv">97%</td><td class="dv">28ms</td><td><span class="chip c-red">3</span></td><td><span class="chip c-amber">35%</span></td></tr>
+                <tr><td>Kecha</td><td class="dv">68 u/min</td><td class="dv">133/84</td><td class="dv">97%</td><td class="dv">32ms</td><td><span class="chip c-amber">1</span></td><td><span class="chip c-amber">30%</span></td></tr>
+                <tr><td>Dushanba</td><td class="dv">74 u/min</td><td class="dv">138/88</td><td class="dv">96%</td><td class="dv">26ms</td><td><span class="chip c-red">2</span></td><td><span class="chip c-amber">38%</span></td></tr>
+                <tr><td>Yakshanba</td><td class="dv">66 u/min</td><td class="dv">130/82</td><td class="dv">98%</td><td class="dv">38ms</td><td><span class="chip c-green">0</span></td><td><span class="chip c-green">22%</span></td></tr>
+                <tr><td>Shanba</td><td class="dv">71 u/min</td><td class="dv">134/85</td><td class="dv">97%</td><td class="dv">33ms</td><td><span class="chip c-green">0</span></td><td><span class="chip c-green">25%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BILDIRISHNOMALAR ══ -->
+      <div class="pg" id="pg-bildirishnomalar">
+        <div class="pg-title">Bildirishnomalar tizimi</div>
+        <div class="pg-sub">Ko'p kanalli ogohlantirishlar · SMS, Push, Ilova, Shifoxona</div>
+
+        <div class="mst-row row">
+          <div class="mst"><div class="mst-l">Bugun SMS yuborildi</div><div class="mst-v" style="color:var(--accent)">7</div><div class="mst-s">4 oila · 3 tibbiy</div></div>
+          <div class="mst"><div class="mst-l">Push bildirishnomalar</div><div class="mst-v" style="color:var(--green)">14</div><div class="mst-s">Hammasi yetkazildi</div></div>
+          <div class="mst"><div class="mst-l">Shifoxona ogohlantirishlari</div><div class="mst-v" style="color:var(--red)">2</div><div class="mst-s">1-Shahar · Dr. Rahimov</div></div>
+          <div class="mst"><div class="mst-l">Yetkazib berish darajasi</div><div class="mst-v" style="color:var(--green)">100%</div><div class="mst-s">Barcha kanallar faol</div></div>
+        </div>
+
+        <div class="card row">
+          <div class="card-hd"><div class="card-title">Bildirishnomalar jurnali</div><div class="card-sub">Barcha kanallar · Xronologik tartib</div></div>
+          <div class="card-bd">
+            <div class="ntf-list">
+              <div class="ntf-item">
+                <div class="ntf-dot-col"><div class="ntf-dot" style="background:var(--red)"></div><div class="ntf-line"></div></div>
+                <div>
+                  <div class="ntf-title">🚨 KRITIK: Bradikardiya — YU 44 u/min</div>
+                  <div class="ntf-det">Bemor: Alisher Karimov · YU: 44 u/min · QB: 143/94 · Joylashuv: Navruz k. 14, Toshkent · 23:52</div>
+                  <div class="ntf-chs"><span class="ntf-ch">📱 SMS</span><span class="ntf-ch">🔔 Push</span><span class="ntf-ch">🏥 Shifoxona</span><span class="ntf-ch">📞 Qo'ng'iroq</span></div>
+                </div>
+                <div class="al-time">23:52</div>
+              </div>
+              <div class="ntf-item">
+                <div class="ntf-dot-col"><div class="ntf-dot" style="background:var(--amber)"></div><div class="ntf-line"></div></div>
+                <div>
+                  <div class="ntf-title">⚠️ QB Yuqori — 142/91 mmHg</div>
+                  <div class="ntf-det">Dr. Rahimov xabardor · 1-bosqich gipertenziya chegarasi oshildi · 09:14</div>
+                  <div class="ntf-chs"><span class="ntf-ch">📱 SMS</span><span class="ntf-ch">🔔 Push</span><span class="ntf-ch">📧 Ilova</span></div>
+                </div>
+                <div class="al-time">09:14</div>
+              </div>
+              <div class="ntf-item">
+                <div class="ntf-dot-col"><div class="ntf-dot" style="background:var(--accent)"></div></div>
+                <div>
+                  <div class="ntf-title">ℹ️ Kunlik sog'liq hisoboti tayyor</div>
+                  <div class="ntf-det">Ertalabki ko'rsatkichlar xulosasi Malika Karimova va Dr. Rahimovga yuborildi · 07:30</div>
+                  <div class="ntf-chs"><span class="ntf-ch">📱 SMS</span><span class="ntf-ch">🔔 Push</span></div>
+                </div>
+                <div class="al-time">07:30</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BULUT ══ -->
+      <div class="pg" id="pg-bulut">
+        <div class="pg-title">Bulut arxitekturasi va xavfsizlik</div>
+        <div class="pg-sub">Infratuzilma · Ma'lumot himoyasi · HIPAA muvofiqlik</div>
+
+        <div class="g2 row">
+          <div class="card">
+            <div class="card-hd"><div class="card-title">Tizim holati</div><span class="chip c-green">Barcha tizimlar ishlaydi</span></div>
+            <div class="card-bd">
+              <div class="al-list">
+                <div class="al ok"><div class="al-icon">☁️</div><div class="al-body"><div class="al-title">Bulut platformasi</div><div class="al-det">Ishonchlilik: 99.99% · Ko'p mintaqali · Avtomatik failover</div></div><span class="chip c-green">●</span></div>
+                <div class="al ok"><div class="al-icon">🔐</div><div class="al-body"><div class="al-title">Shifrlash</div><div class="al-det">AES-256 saqlashda · TLS 1.3 uzatishda · E2E</div></div><span class="chip c-green">●</span></div>
+                <div class="al ok"><div class="al-icon">📡</div><div class="al-body"><div class="al-title">IoT ma'lumot oqimi</div><div class="al-det">1,284 xabar/min · Kechikish: 18ms</div></div><span class="chip c-green">●</span></div>
+                <div class="al ok"><div class="al-icon">🏥</div><div class="al-body"><div class="al-title">Shifoxona integratsiyasi</div><div class="al-det">1-Shahar shifoxona · HL7 FHIR ulangan</div></div><span class="chip c-green">●</span></div>
+                <div class="al ok"><div class="al-icon">📲</div><div class="al-body"><div class="al-title">SMS shlyuzi</div><div class="al-det">100% yetkazib berish · Ikki SIM zaxira</div></div><span class="chip c-green">●</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div class="card-title">Xavfsizlik va muvofiqlik</div></div>
+            <div class="card-bd">
+              <div class="al-list">
+                <div class="al ok"><div class="al-icon">🛡️</div><div class="al-body"><div class="al-title">HIPAA Muvofiq</div><div class="al-det">Tibbiy darajadagi ma'lumot himoyasi · BAA imzolangan</div></div><span class="chip c-green">Faol</span></div>
+                <div class="al ok"><div class="al-icon">🔑</div><div class="al-body"><div class="al-title">OTP Autentifikatsiya</div><div class="al-det">SMS orqali · 6 xonali · 5 daqiqa amal qiladi</div></div><span class="chip c-green">Faol</span></div>
+                <div class="al ok"><div class="al-icon">👥</div><div class="al-body"><div class="al-title">Rolga asoslangan kirish</div><div class="al-det">Bemor · Oila · Shifokor · Admin</div></div><span class="chip c-green">Faol</span></div>
+                <div class="al ok"><div class="al-icon">📊</div><div class="al-body"><div class="al-title">Audit jurnali</div><div class="al-det">Barcha kirish loglandi · 7 yil saqlash</div></div><span class="chip c-green">Faol</span></div>
+                <div class="al ok"><div class="al-icon">🌐</div><div class="al-body"><div class="al-title">GDPR va Shaxsiy ma'lumotlar to'g'risida Qonun</div><div class="al-det">Xalqaro maxfiylik qonunlariga muvofiq</div></div><span class="chip c-green">Faol</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-bg row">
+          <div style="color:rgba(255,255,255,0.7);font-size:14px;font-weight:700;margin-bottom:16px;">Bulut arxitekturasi sxemasi</div>
+          <canvas id="archCnv" height="200" style="width:100%;height:200px;display:block;"></canvas>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="detModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-t">🚨 Kritik ogohlantirish — Bradikardiya</div>
+    <div class="modal-s">Kecha · 23:52 · Avtomatik favqulodda protokol ishga tushirildi</div>
+    <div class="modal-g">
+      <div class="modal-st"><div class="modal-sv" style="color:var(--red)">44</div><div class="modal-sl">u/min (boshlanishida)</div></div>
+      <div class="modal-st"><div class="modal-sv" style="color:var(--accent)">143/94</div><div class="modal-sl">mmHg QB</div></div>
+      <div class="modal-st"><div class="modal-sv" style="color:var(--green)">95%</div><div class="modal-sl">SpO₂</div></div>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;font-size:13px;color:var(--text2);line-height:1.7;">
+      <strong style="color:var(--text);display:block;margin-bottom:6px;">📋 Avtomatik ko'rilgan chora-tadbirlar</strong>
+      ✅ 23:52:08 — 1-Shahar shifoxona shoshilinch bo'limiga ogohlantirish<br>
+      ✅ 23:52:09 — Joylashuv: Navruz k. 14, Toshkent (±3m)<br>
+      ✅ 23:52:10 — SMS: Malika Karimova (+998 90 123 45 67)<br>
+      ✅ 23:52:10 — Push: Malika, Bobur, Dr. Rahimov<br>
+      ✅ 23:52:11 — Dr. Rahimov navbatchi sahifaga chaqirildi<br>
+      ✅ 23:52:14 — Malika Karimovaga avtomatik qo'ng'iroq<br>
+      ℹ️ 23:56:22 — YU 61 u/min ga qaytdi<br>
+      ℹ️ 23:57:00 — Bemor so'roviga ko'ra tez yordam bekor qilindi
+    </div>
+    <div class="modal-acts">
+      <button class="btn btn-outline" onclick="closeModal()">Yopish</button>
+      <button class="btn btn-primary">📄 Hisobot eksport</button>
+      <button class="btn btn-red">Shifokorga yuborish</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+// ═══════════════════════
+// GLOBALS
+// ═══════════════════════
+let role = 'bemor', tick = 0, ecgOff = 0;
+let hr = 72, bps = 136, bpd = 87, o2 = 97, hrv = 28;
+let spHR = [], spBP = [];
+
+// ═══════════════════════
+// LOGIN
+// ═══════════════════════
+function selRole(el, r) {
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); role = r;
+}
+
+function sendOtp() {
+  const ph = document.getElementById('phoneInp').value || '+998 90 123 45 67';
+  document.getElementById('phoneDisp').textContent = ph;
+  document.getElementById('ls1').classList.remove('active');
+  document.getElementById('ls2').classList.add('active');
+  setTimeout(() => {
+    ['4','8','2','9','1','6'].forEach((d,i) => { document.getElementById('o'+(i+1)).value = d; });
+  }, 3000);
+}
+
+function oNext(el, nid) { if (el.value.length >= 1) document.getElementById(nid)?.focus(); }
+
+function doLogin() {
+  const code = [1,2,3,4,5,6].map(i => document.getElementById('o'+i).value).join('');
+  if (code.length < 6) { showToast('Xato', '6 xonali OTP kiriting', 'warn'); return; }
+  const map = {bemor:'AK',oila:'MK',shifokor:'DR',admin:'AD'};
+  document.getElementById('usrAva').textContent = map[role] || 'AK';
+  const ls = document.getElementById('loginScreen');
+  ls.style.transition = 'opacity 0.5s'; ls.style.opacity = '0';
+  setTimeout(() => { ls.style.display='none'; document.getElementById('app').classList.add('show'); initApp(); }, 500);
+}
+
+// ═══════════════════════
+// NAVIGATION
+// ═══════════════════════
+function navTo(pg, el) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('on'));
+  const target = document.getElementById('pg-' + pg);
+  if (target) target.classList.add('on');
+  if (el) el.classList.add('on');
+  setTimeout(initCharts, 60);
+}
+
+// ═══════════════════════
+// INIT
+// ═══════════════════════
+function initApp() {
+  setTimeout(() => { initCharts(); startVitals(); drawMap(); drawArch(); schedulePops(); }, 150);
+}
+
+// ═══════════════════════
+// ECG
+// ═══════════════════════
+function ecgY(x, bpm) {
+  const period = 25 * (60 / bpm);
+  const ph = (x % period) / period;
+  let y = 0;
+  if (ph > 0.06 && ph < 0.14) y = 0.25 * Math.sin((ph - 0.06) / 0.08 * Math.PI);
+  else if (ph > 0.18 && ph < 0.20) y = -0.1;
+  else if (ph > 0.20 && ph < 0.22) y = 1.0;
+  else if (ph > 0.22 && ph < 0.25) y = -0.22;
+  else if (ph > 0.33 && ph < 0.46) y = 0.32 * Math.sin((ph - 0.33) / 0.13 * Math.PI);
+  return y + (Math.random() - 0.5) * 0.012;
+}
+
+function drawECG(id) {
+  const c = document.getElementById(id);
+  if (!c || !c.offsetWidth) return;
+  c.width = c.offsetWidth * devicePixelRatio;
+  c.height = c.offsetHeight * devicePixelRatio;
+  const ctx = c.getContext('2d'), w = c.width, h = c.height, mid = h / 2, amp = h * 0.42;
+  ctx.clearRect(0, 0, w, h);
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, 'rgba(30,95,248,0)');
+  g.addColorStop(0.04, '#1e5ff8');
+  g.addColorStop(0.96, '#1e5ff8');
+  g.addColorStop(1, 'rgba(30,95,248,0)');
+  ctx.beginPath();
+  ctx.strokeStyle = g; ctx.lineWidth = 1.8 * devicePixelRatio;
+  ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(30,95,248,0.6)';
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (let i = 0; i < w; i++) {
+    const y = mid - ecgY(ecgOff + i * 0.42, hr) * amp;
+    i === 0 ? ctx.moveTo(i, y) : ctx.lineTo(i, y);
+  }
+  ctx.stroke(); ctx.shadowBlur = 0;
+}
+
+// ═══════════════════════
+// SPARKLINES
+// ═══════════════════════
+function drawSpark(id, data, color) {
+  const c = document.getElementById(id);
+  if (!c || !c.offsetWidth || data.length < 2) return;
+  c.width = c.offsetWidth * devicePixelRatio;
+  c.height = c.offsetHeight * devicePixelRatio;
+  const ctx = c.getContext('2d'), w = c.width, h = c.height;
+  const mn = Math.min(...data), mx = Math.max(...data), rng = mx - mn || 1;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, color + '40'); g.addColorStop(1, color + '00');
+  ctx.beginPath();
+  data.forEach((d, i) => {
+    const x = (i / (data.length - 1)) * w;
+    const y = h - ((d - mn) / rng) * (h * 0.8) - h * 0.1;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = color; ctx.lineWidth = 2 * devicePixelRatio; ctx.stroke();
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fillStyle = g; ctx.fill();
+}
+
+// ═══════════════════════
+// CHARTS
+// ═══════════════════════
+function initCharts() {
+  drawTrend(); drawWeek(); drawRisk();
+  drawSpark('spHR', spHR.length > 1 ? spHR : [70,72,71,74,72,73,72,71,72], '#e81940');
+  drawSpark('spBP', spBP.length > 1 ? spBP : [135,137,136,138,136,137,136], '#1e5ff8');
+}
+
+function drawLine(ctx, data, w, h, mn, mx, clr, fill) {
+  const rng = mx - mn;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, fill); g.addColorStop(1, 'transparent');
+  ctx.beginPath();
+  data.forEach((d, i) => {
+    const x = (i / (data.length-1)) * w;
+    const y = h - 28 - ((d - mn) / rng) * (h - 36);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = clr; ctx.lineWidth = 2 * devicePixelRatio; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fillStyle = g; ctx.fill();
+}
+
+function genData(base, spread, n, mn, mx) {
+  const d = []; let v = base;
+  for (let i = 0; i < n; i++) { v += (Math.random()-0.5)*spread; v = Math.max(mn, Math.min(mx, v)); d.push(v); }
+  return d;
+}
+
+function setupCanvas(id) {
+  const c = document.getElementById(id); if (!c || !c.offsetWidth) return null;
+  c.width = c.offsetWidth * devicePixelRatio; c.height = c.offsetHeight * devicePixelRatio;
+  const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+  return {ctx, w: c.width, h: c.height};
+}
+
+function drawTrend() {
+  const r = setupCanvas('trendCnv'); if (!r) return;
+  const {ctx,w,h} = r;
+  const hrD = genData(72, 9, 24, 55, 105);
+  const bpD = genData(136, 7, 24, 118, 155);
+  const o2D = genData(97, 0.8, 24, 94, 100);
+  drawLine(ctx, hrD, w, h, 55, 110, '#e81940', 'rgba(232,25,64,0.1)');
+  drawLine(ctx, bpD.map(v=>v/2), w, h, 55, 110, '#1e5ff8', 'rgba(30,95,248,0.07)');
+  drawLine(ctx, o2D.map(v=>v-24), w, h, 55, 110, '#0a9e6e', 'rgba(10,158,110,0.07)');
+  ctx.strokeStyle = 'rgba(0,0,0,0.05)'; ctx.lineWidth = 1;
+  for (let i=0;i<=4;i++) { const y=(h/4)*i; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.fillStyle='rgba(0,0,0,0.28)'; ctx.font=`${10*devicePixelRatio}px JetBrains Mono`; ctx.textAlign='center';
+  ['00:00','06:00','12:00','18:00','Hozir'].forEach((t,i)=>ctx.fillText(t,(i/4)*w*0.97,h-6));
+}
+
+function drawWeek() {
+  const r = setupCanvas('weekCnv'); if (!r) return;
+  const {ctx,w,h} = r;
+  const days=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+  const hrs=[74,71,68,73,78,66,72];
+  const bps=[138,135,133,136,142,130,136];
+  const pad=40, bw=(w-pad*2)/days.length, bW=bw*0.3;
+  days.forEach((d,i) => {
+    const x=pad+i*bw+bw/2, hrH=(hrs[i]/105)*(h-60), bpH=((bps[i]-100)/60)*(h-60);
+    ctx.fillStyle='rgba(232,25,64,0.75)'; ctx.beginPath(); ctx.roundRect(x-bW-2,h-30-hrH,bW,hrH,4*devicePixelRatio); ctx.fill();
+    ctx.fillStyle='rgba(30,95,248,0.7)'; ctx.beginPath(); ctx.roundRect(x+2,h-30-bpH,bW,bpH,4*devicePixelRatio); ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,0.38)'; ctx.font=`${10*devicePixelRatio}px JetBrains Mono`; ctx.textAlign='center';
+    ctx.fillText(d,x,h-10);
+  });
+}
+
+function drawRisk() {
+  const r = setupCanvas('riskCnv'); if (!r) return;
+  const {ctx,w,h} = r;
+  const d=[28,35,42,38,52,33,35];
+  drawLine(ctx,d,w,h,0,100,'#e07800','rgba(224,120,0,0.12)');
+  ctx.strokeStyle='rgba(232,25,64,0.2)'; ctx.setLineDash([5*devicePixelRatio,4*devicePixelRatio]); ctx.lineWidth=1;
+  const dy=h-28-(50/100)*(h-36);
+  ctx.beginPath(); ctx.moveTo(0,dy); ctx.lineTo(w,dy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(232,25,64,0.55)'; ctx.font=`${9*devicePixelRatio}px JetBrains Mono`;
+  ctx.textAlign='left'; ctx.fillText('YUQORI XAVF CHEGARASI',8,dy-4);
+}
+
+// ═══════════════════════
+// MAP
+// ═══════════════════════
+function drawMap() {
+  const c = document.getElementById('mapCnv'); if (!c) return;
+  c.width = c.offsetWidth * devicePixelRatio; c.height = c.offsetHeight * devicePixelRatio;
+  const ctx = c.getContext('2d'), w = c.width, h = c.height;
+  ctx.fillStyle='#dde4ed'; ctx.fillRect(0,0,w,h);
+  // streets
+  ctx.strokeStyle='#fff'; ctx.lineWidth=8*devicePixelRatio;
+  [[0,h*0.38,w,h*0.38],[0,h*0.63,w,h*0.63],[w*0.22,0,w*0.22,h],[w*0.52,0,w*0.52,h],[w*0.78,0,w*0.78,h]].forEach(([x1,y1,x2,y2])=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();});
+  // blocks
+  [[w*0.23,h*0.06,w*0.28,h*0.31,'#d8e0d8'],[w*0.53,h*0.06,w*0.24,h*0.31,'#d8dde8'],[w*0.23,h*0.64,w*0.28,h*0.3,'#d8dde8'],[w*0.53,h*0.64,w*0.24,h*0.3,'#ddd8d8'],[w*0.03,h*0.06,w*0.18,h*0.31,'#ccd8cc'],[w*0.79,h*0.38,w*0.19,h*0.25,'#f0d0d4']].forEach(([x,y,bw,bh,cl])=>{ctx.fillStyle=cl;ctx.beginPath();ctx.roundRect(x,y,bw,bh,3*devicePixelRatio);ctx.fill();});
+  // labels
+  ctx.fillStyle='rgba(80,110,80,0.7)'; ctx.font=`bold ${10*devicePixelRatio}px JetBrains Mono`; ctx.textAlign='center';
+  ctx.fillText('🌳 Navro\'z bog\'i',w*0.12,h*0.5);
+  ctx.fillStyle='rgba(160,50,50,0.85)';
+  ctx.fillText('🏥 1-Shahar Klinik',w*0.885,h*0.52);
+  // route
+  ctx.strokeStyle='rgba(232,25,64,0.45)'; ctx.lineWidth=3*devicePixelRatio; ctx.setLineDash([8*devicePixelRatio,5*devicePixelRatio]);
+  ctx.beginPath(); ctx.moveTo(w*0.52,h*0.5); ctx.lineTo(w*0.78,h*0.5); ctx.stroke(); ctx.setLineDash([]);
+  // patient marker
+  const px=w*0.52, py=h*0.5;
+  ctx.fillStyle='rgba(30,95,248,0.12)'; ctx.beginPath(); ctx.arc(px,py,22*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(30,95,248,0.28)'; ctx.beginPath(); ctx.arc(px,py,14*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#1e5ff8'; ctx.beginPath(); ctx.arc(px,py,7*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px,py,3*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  // hospital
+  const hx=w*0.885, hy=h*0.5;
+  ctx.fillStyle='rgba(232,25,64,0.15)'; ctx.beginPath(); ctx.arc(hx,hy,14*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#e81940'; ctx.beginPath(); ctx.arc(hx,hy,7*devicePixelRatio,0,Math.PI*2); ctx.fill();
+  // scale
+  ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.font=`${9*devicePixelRatio}px JetBrains Mono`; ctx.textAlign='left';
+  ctx.fillText('1 km',w-90*devicePixelRatio,h-10);
+  ctx.strokeStyle='rgba(0,0,0,0.3)'; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(w-130*devicePixelRatio,h-16); ctx.lineTo(w-60*devicePixelRatio,h-16); ctx.stroke();
+}
+
+// ═══════════════════════
+// ARCH DIAGRAM
+// ═══════════════════════
+function drawArch() {
+  const c = document.getElementById('archCnv'); if (!c||!c.offsetWidth) return;
+  c.width=c.offsetWidth*devicePixelRatio; c.height=c.offsetHeight*devicePixelRatio;
+  const ctx=c.getContext('2d'), w=c.width, h=c.height, s=devicePixelRatio;
+  ctx.clearRect(0,0,w,h);
+  const nodes=[
+    {x:.08,y:.5,lbl:'💍 Aqlli uzuk',sub:'SmartRing v2'},
+    {x:.24,y:.5,lbl:'☁️ IoT Shlyuz',sub:'MQTT/TLS'},
+    {x:.44,y:.5,lbl:'⚡ Bulut mexanizmi',sub:'AI + Stream'},
+    {x:.63,y:.25,lbl:'📱 Mobil ilova',sub:'iOS/Android'},
+    {x:.63,y:.75,lbl:'💻 Web Dashboard',sub:'Shifokor/Admin'},
+    {x:.82,y:.5,lbl:'🏥 Shifoxona',sub:'HL7 FHIR'},
+    {x:.96,y:.5,lbl:'🚑 TYY',sub:'Favqulodda'},
+  ];
+  [[0,1],[1,2],[2,3],[2,4],[2,5],[5,6]].forEach(([a,b])=>{
+    ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=1.5*s;
+    ctx.beginPath(); ctx.moveTo(nodes[a].x*w,nodes[a].y*h); ctx.lineTo(nodes[b].x*w,nodes[b].y*h); ctx.stroke();
+  });
+  nodes.forEach(n=>{
+    const nx=n.x*w, ny=n.y*h, bw=90*s, bh=38*s;
+    ctx.fillStyle='rgba(255,255,255,0.06)'; ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=s;
+    ctx.beginPath(); ctx.roundRect(nx-bw/2,ny-bh/2,bw,bh,6*s); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.88)'; ctx.font=`bold ${9*s}px Plus Jakarta Sans`; ctx.textAlign='center';
+    ctx.fillText(n.lbl,nx,ny-2*s);
+    ctx.fillStyle='rgba(255,255,255,0.35)'; ctx.font=`${8*s}px JetBrains Mono`;
+    ctx.fillText(n.sub,nx,ny+11*s);
+  });
+}
+
+// ═══════════════════════
+// LIVE VITALS
+// ═══════════════════════
+function startVitals() {
+  setInterval(() => {
+    tick++;
+    hr = Math.round(72 + Math.sin(tick*0.06)*4 + (Math.random()-0.5)*2);
+    bps = Math.round(136 + Math.sin(tick*0.04)*5 + (Math.random()-0.5)*2);
+    bpd = Math.round(87 + Math.sin(tick*0.04)*3 + (Math.random()-0.5));
+    o2 = Math.min(100, Math.round(97 + (Math.random()-0.5)));
+    hrv = Math.round(28 + Math.sin(tick*0.08)*3 + (Math.random()-0.5)*2);
+    spHR.push(hr); if(spHR.length>30) spHR.shift();
+    spBP.push(bps); if(spBP.length>30) spBP.shift();
+
+    const upd = (id,v) => { const e=document.getElementById(id); if(e) e.textContent=v; };
+    upd('dHR',hr); upd('vHR',hr); upd('sbHR',hr);
+    upd('dBPS',bps); upd('vBPS',bps); upd('dBPD',bpd); upd('vBPD',bpd);
+    upd('dO2',o2); upd('vO2',o2); upd('dHRV',hrv); upd('vHRV',hrv);
+    upd('sbBP', bps+'/'+bpd);
+    upd('lastSync','hozir');
+    drawSpark('spHR',spHR,'#e81940');
+    drawSpark('spBP',spBP,'#1e5ff8');
+  }, 1200);
+
+  (function ecgLoop(){ ecgOff+=1.8; drawECG('ecg1'); drawECG('ecg2'); requestAnimationFrame(ecgLoop); })();
+}
+
+// ═══════════════════════
+// SOS
+// ═══════════════════════
+function triggerSOS() {
+  document.getElementById('emBanner').style.display='flex';
+  showToast('🚨 KRITIK', 'Favqulodda protokol ishga tushirildi — TYY, oila va shifoxona xabardor etildi', 'crit');
+  setTimeout(()=>showToast('📍 Joylashuv yuborildi','Navruz k. 14, Toshkent · ±3m aniqlik','ok'),900);
+  setTimeout(()=>showToast('📱 SMS yetkazildi','Malika Karimova · Bobur Karimov · Dr. Rahimov','warn'),1800);
+  setTimeout(()=>showToast('🏥 Shifoxona xabardor','1-Shahar Klinik Shifoxona shoshilinch bo\'limi','warn'),2700);
+}
+
+// ═══════════════════════
+// TOASTS
+// ═══════════════════════
+function showToast(title, sub, type='info') {
+  const c=document.getElementById('toasts');
+  const icons={crit:'🚨',warn:'⚠️',ok:'✅',info:'ℹ️'};
+  const t=document.createElement('div'); t.className='toast '+(type||'info');
+  t.innerHTML=`<div class="t-ico">${icons[type]||'ℹ️'}</div><div><div class="t-title">${title}</div><div class="t-sub">${sub}</div></div><button class="t-close" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(t); setTimeout(()=>t.remove(),6000);
+}
+
+function schedulePops() {
+  setTimeout(()=>showToast('⚠️ QB Ogohlantirish','Qon bosimi: 141/90 mmHg — chegara oshildi','warn'),9000);
+  setTimeout(()=>showToast('✅ AI Tahlil','So\'nggi 6 soatda AFib aniqlanmadi','ok'),18000);
+  setTimeout(()=>showToast('📡 Sinxronizatsiya','SmartRing ma\'lumotlari bulutga sinxronlandi','info'),27000);
+}
+
+// ═══════════════════════
+// MODAL
+// ═══════════════════════
+function openModal() { document.getElementById('detModal').classList.add('open'); }
+function closeModal() { document.getElementById('detModal').classList.remove('open'); }
+document.getElementById('detModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ROLE TABS
+document.querySelectorAll('.rtab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    t.closest('.rtabs').querySelectorAll('.rtab').forEach(r=>r.classList.remove('on'));
+    t.classList.add('on');
+  });
+});
+
+// MAP PILLS
+document.querySelectorAll('.map-pill').forEach(p=>{
+  p.addEventListener('click',()=>{p.closest('div').querySelectorAll('.map-pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');});
+});
+
+window.addEventListener('resize',()=>{drawMap();drawArch();initCharts();});
+</script>
+</body>
+</html>
